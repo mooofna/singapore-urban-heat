@@ -11,7 +11,10 @@
         const t = localStorage.getItem('theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch {}
-      // Inherit shared design tokens, fonts and favicons live from mooofna.github.io when deployed.
+    </script>
+    %sveltekit.head%
+    <script>
+      // Inherit shared design tokens, header chrome, fonts and favicons last so /theme.css always wins.
       if (location.hostname === 'mooofna.github.io') {
         const theme = document.createElement('link');
         theme.rel = 'stylesheet';
@@ -28,7 +31,6 @@
         document.head.appendChild(touch);
       }
     </script>
-    %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents">%sveltekit.body%</div>

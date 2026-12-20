@@ -26,10 +26,12 @@
 </script>
 
 <button
-  class="toggle"
+  class="mh-theme"
+  type="button"
   onclick={toggle}
   aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
 >
+  <span class="visually-hidden">{theme === 'dark' ? 'Light' : 'Dark'}</span>
   {#if theme === 'dark'}
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
       ><circle cx="12" cy="12" r="4.2" fill="currentColor" /><g
@@ -47,28 +49,3 @@
     >
   {/if}
 </button>
-
-<style>
-  .toggle {
-    display: inline-grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border-radius: 50%;
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    flex-shrink: 0;
-    transition:
-      color 150ms ease,
-      background-color 150ms ease;
-    view-transition-name: site-theme-toggle;
-  }
-
-  .toggle:hover {
-    color: var(--text);
-    background: var(--hover-bg);
-  }
-</style>

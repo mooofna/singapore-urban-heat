@@ -171,9 +171,13 @@
 
 <style>
   .detail {
-    padding: 14px 16px;
+    padding: 1rem 1.15rem;
     max-height: 100%;
     overflow-y: auto;
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
   }
 
   header {
@@ -181,50 +185,66 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 8px;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border);
   }
 
   h2 {
+    font-family: var(--font-serif);
     margin: 0;
-    font-size: 1.1rem;
+    font-size: 1.18rem;
+    font-weight: 500;
   }
 
   h3 {
-    font-size: 0.92rem;
-    margin: 14px 0 4px;
+    font-family: var(--font-serif);
+    font-size: 0.96rem;
+    font-weight: 500;
+    margin: 0.95rem 0 0.35rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
   }
 
   header p {
-    margin: 2px 0 0;
+    margin: 0.15rem 0 0;
+    font-size: 0.84rem;
   }
 
   .close {
     border: none;
     background: none;
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     line-height: 1;
     cursor: pointer;
     color: var(--muted);
+    padding: 0 0.2rem;
+  }
+
+  .close:hover {
+    color: var(--text);
   }
 
   dl {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px 14px;
-    margin: 12px 0 0;
+    gap: 0.5rem 0.9rem;
+    margin: 0.75rem 0 0;
   }
 
   dt {
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     color: var(--muted);
   }
 
   dd {
     margin: 0;
-    font-weight: 600;
+    font-size: 0.88rem;
+    font-weight: 500;
   }
 
   .note {
-    font-size: 0.8rem;
-    margin: 4px 0 0;
+    font-size: 0.78rem;
+    margin: 0.35rem 0 0;
+    line-height: 1.45;
   }
 </style>

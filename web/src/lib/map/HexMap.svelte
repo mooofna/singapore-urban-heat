@@ -116,7 +116,7 @@
         type: 'line',
         source: 'zones',
         paint: {
-          'line-color': theme() === 'dark' ? '#ffffff' : '#1d1b18',
+          'line-color': theme() === 'dark' ? '#eaeae6' : '#282828',
           'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 1.2, 0],
           'line-opacity': 0.7
         }
@@ -129,7 +129,7 @@
         type: 'line',
         source: 'zones',
         paint: {
-          'line-color': theme() === 'dark' ? '#ffffff' : '#1d1b18',
+          'line-color': theme() === 'dark' ? '#eaeae6' : '#282828',
           'line-width': ['case', ['boolean', ['feature-state', 'sel'], false], 2.6, 0]
         }
       },
@@ -194,6 +194,7 @@
   }
 
   let themeListener: (() => void) | null = null;
+  let resizeObserver: ResizeObserver | null = null;
 
   onMount(() => {
     let disposed = false;
@@ -209,6 +210,7 @@
           container,
           style: STYLE[theme()],
           bounds: camera ? undefined : SINGAPORE,
+          fitBoundsOptions: camera ? undefined : { padding: 24 },
           center: camera ? [camera.lng, camera.lat] : undefined,
           zoom: camera?.zoom,
           minZoom: 9,
@@ -244,6 +246,8 @@
           m.setStyle(STYLE[theme()]);
         };
         window.addEventListener('themechange', themeListener);
+        resizeObserver = new ResizeObserver(() => m.resize());
+        resizeObserver.observe(container);
         map = m;
       } catch (err) {
         failed = err instanceof Error ? err.message : String(err);
@@ -256,6 +260,8 @@
 
   onDestroy(() => {
     if (themeListener) window.removeEventListener('themechange', themeListener);
+    resizeObserver?.disconnect();
+    resizeObserver = null;
     map?.remove();
     map = null;
   });

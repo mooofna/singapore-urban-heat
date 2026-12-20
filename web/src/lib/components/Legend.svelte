@@ -43,19 +43,23 @@
   }
 
   .bar {
-    height: 10px;
-    border-radius: 3px;
+    height: 8px;
+    border-radius: 2px;
     border: 1px solid var(--border);
   }
 
   .ticks {
     display: flex;
     justify-content: space-between;
-    margin-top: 2px;
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
   }
 
   .unit {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
+    margin-top: 2px;
+    line-height: 1.45;
   }
 
   ul {

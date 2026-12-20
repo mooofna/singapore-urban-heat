@@ -144,12 +144,12 @@
   }
 
   circle {
-    fill: var(--accent);
+    fill: var(--heat-accent);
   }
 
   circle.sel {
     fill: var(--text);
-    stroke: var(--surface);
+    stroke: var(--bg);
     stroke-width: 2;
   }
 

@@ -52,13 +52,13 @@
   .bar {
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 50;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    min-height: var(--bar-height);
-    padding: 0 var(--gutter);
+    min-height: var(--header-height, 54px);
+    padding: 0 var(--header-gutter, clamp(1rem, 2.5vw, 1.75rem));
     background: var(--bg);
     color: var(--text);
     border-bottom: 1px solid var(--border);
@@ -81,6 +81,7 @@
     text-decoration: none;
     white-space: nowrap;
     transition: color 160ms ease;
+    view-transition-name: site-wordmark;
   }
 
   .wordmark:hover {
@@ -89,13 +90,13 @@
 
   .sep {
     color: var(--border-strong);
-    font-size: 0.9rem;
+    font-size: var(--header-link-size, 0.90625rem);
     user-select: none;
   }
 
   .project-name {
     font-family: var(--font-serif);
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     font-weight: 500;
     color: var(--text);
     text-decoration: none;
@@ -110,25 +111,28 @@
   nav {
     display: flex;
     align-items: center;
-    gap: clamp(0.85rem, 0.45rem + 1vw, 1.45rem);
+    gap: var(--header-nav-gap, clamp(0.9rem, 0.55rem + 1.2vw, 1.65rem));
     overflow-x: auto;
     scrollbar-width: none;
   }
 
   nav a {
+    font-family: var(--font-sans);
     color: var(--fg-secondary);
     text-decoration: none;
-    font-size: 0.88rem;
+    font-size: var(--header-link-size, 0.90625rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
     white-space: nowrap;
     padding: 0.25rem 0;
-    transition: color 150ms ease;
+    transition: color 160ms ease;
   }
 
   nav a:hover {
     color: var(--text);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.24em;
+    text-underline-offset: 0.22em;
     text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
 
@@ -136,7 +140,7 @@
     color: var(--text);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.24em;
+    text-underline-offset: 0.22em;
     text-decoration-color: var(--accent);
   }
 

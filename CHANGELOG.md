@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0](https://github.com/mooofna/singapore-urban-heat/compare/v1.1.0...v1.2.0) (2026-12-20)
+
+
+### Features
+
+* **web:** adopt canonical px-locked shared header from theme.css ([2e6bc1d](https://github.com/mooofna/singapore-urban-heat/commit/2e6bc1d6896780f1a2b8522dc0cfab70b507813f))
+* **web:** align editorial design, sidebar layout and favicon with homepage ([67c08a7](https://github.com/mooofna/singapore-urban-heat/commit/67c08a7925849b7569edc4fe123f00c6887e0e93))
+* **web:** align header geometry and view-transition names with homepage ([9c45b50](https://github.com/mooofna/singapore-urban-heat/commit/9c45b50557c1499a08304356c5d9bc25ed1fbc52))
+
 ## [1.1.0](https://github.com/mooofna/singapore-urban-heat/compare/v1.0.0...v1.1.0) (2026-10-11)
 
 
